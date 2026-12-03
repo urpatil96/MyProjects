@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+<fullyQualifiedTypeName name="com.java.thread.Test1"/>
+<fullyQualifiedTypeName name="java.lang.SafeVarargs"/>
+<fullyQualifiedTypeName name="com.java.thread.StartOverride"/>
+<fullyQualifiedTypeName name="com.java.thread.RunOverride"/>
+<fullyQualifiedTypeName name="com.java.thread.ThreadClass1"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread1"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread2"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread3"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread4"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread6"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread7"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread8"/>
+<fullyQualifiedTypeName name="com.java.thread.DecrementingThread"/>
+<fullyQualifiedTypeName name="com.java.thread.IncrementorThread"/>
+<fullyQualifiedTypeName name="com.java.thread.DecrementorThread"/>
+<fullyQualifiedTypeName name="com.java.thread.Counter"/>
+<fullyQualifiedTypeName name="java.lang.Runnable"/>
+<fullyQualifiedTypeName name="java.lang.Thread"/>
+<fullyQualifiedTypeName name="com.java.thread.Thread9"/>
+</qualifiedTypeNameHistroy>

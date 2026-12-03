@@ -1,0 +1,13 @@
+package com.java.sms.dbconnection;
+
+import java.sql.Connection;
+
+/**
+ * @author umpatil
+ * This is the connection class of student management system.
+ */
+public class DatabaseConnection {
+	//Load the database driver with forClass method.
+	Class.forNama("oracle.jdbc.driver.OracleDriver");
+	
+}

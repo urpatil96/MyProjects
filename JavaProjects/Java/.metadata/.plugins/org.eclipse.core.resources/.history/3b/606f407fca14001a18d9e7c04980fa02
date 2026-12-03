@@ -1,0 +1,25 @@
+package com.java.exception;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class TryWithResourceDemoApp2 {
+
+	public static void main(String[] args) {
+		
+		try {
+			PersonDataReader dataReader = new PersonDataReader();
+			String data = dataReader.read();
+			System.out.println("Data : "+data);
+		}
+		catch(Exception e) {
+			System.out.println("Exception : "+e.getMessage());
+		}
+		finally {
+			dataReader.close();
+		}
+	}
+
+}

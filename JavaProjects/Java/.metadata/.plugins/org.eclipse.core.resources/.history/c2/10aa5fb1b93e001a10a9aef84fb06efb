@@ -1,0 +1,33 @@
+package com.java.arraylist;
+
+class A1{
+	public static void foo() {
+		System.out.println("This is Static  Foo method form parent class of A1");
+	}
+	public void too() {
+		System.out.println("This is Normal Too method form parent class of A1");
+
+	}
+}
+class A2 {
+	public static void foo() {
+		System.out.println("This is Static  Foo method form parent class of A1");
+	}
+	public void too() {
+		System.out.println("This is Normal Too method form parent class of A1");
+
+	}
+}
+class BoxingUnboxing{
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		final int i = 10;
+		System.out.println("I is int  "+i);
+		Integer iRef = new Integer(i);    			//Boxing the integer value of i
+		System.out.println("This is iRef Values  "+iRef);
+		int j = iRef.intValue();					//Unboxing the I values t J.
+		System.out.println("This is int j values  "+j);
+	}
+
+}

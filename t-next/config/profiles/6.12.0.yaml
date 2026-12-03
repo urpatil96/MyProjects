@@ -1,0 +1,4 @@
+# BW 6.12.0 - replaces tests/bw/6.12.0.profile
+# Switch build: edit bw.home, or override per run:  bwtest run --bw-home C:/D/6.12.0/<build>/bw/6.12
+bw:
+  home: C:/D/6.12.0/GA_3/bw/6.12

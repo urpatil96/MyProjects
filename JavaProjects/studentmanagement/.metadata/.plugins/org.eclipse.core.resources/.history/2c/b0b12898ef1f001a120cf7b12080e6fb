@@ -1,0 +1,116 @@
+/**
+ * 
+ */
+package com.java.sms.controler;
+
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import com.java.sms.beans.Student;
+import com.java.sms.dbconnection.DatabaseConnection;
+
+/**
+ * @author umpatil
+ *
+ */
+public class StudentDoaImpl {
+
+	/**
+	 * @param student
+	 * @throws SQLException
+	 * Perform Add Operation 
+	 * @throws ClassNotFoundException 
+	 */
+	public void insert(Student student) throws SQLException, ClassNotFoundException {
+		// TODO Auto-generated method stub
+		System.out.println("Inside of Doa Implementation Class Insert() Method");
+		Connection connection = DatabaseConnection.getConnection();
+		Statement statement = connection.createStatement();
+		String query = "insert into Student values(" + student.getStudentId() + "," + "'" + student.getStudentName()
+				+ "'," + "" + student.getStudentContact() + ")";
+		System.out.println("Query is " + query);
+		statement.execute(query);
+		//if (isInserted == true) {
+			System.out.println("Student Details Add Successfully. ");
+	}
+
+	  public Student searchStudentData(int student1Id) throws SQLException, ClassNotFoundException { // TODO
+		  //Auto-generated method stub
+		  Student student = null;
+		  System.out.println("Inside of Doa Implementation Class Search() Method");
+		  Connection connection = DatabaseConnection.getConnection(); 
+		  Statement statement = connection.createStatement(); 
+		  String query ="select *from Student where studentId="+student1Id;
+		  System.out.println("Query is " + query); 
+		  ResultSet resultSet = statement.executeQuery(query);
+		  while(resultSet.next()) {
+		  System.out.println("inside result set"); 
+		  int studentId = resultSet.getInt(1);
+		  String studentName = resultSet.getString(2);
+		  long studentContact = resultSet.getLong(3); 
+		  student = new Student(studentId, studentName,studentContact);
+		  break; 
+		  } 
+		  return student;
+		  }
+	  
+	  
+
+	public void deleteStudent(int id) throws ClassNotFoundException, SQLException {
+		// TODO Auto-generated method stub
+			System.out.println("Inside of Doa Implementation class delete() method");
+			Connection connection = DatabaseConnection.getConnection(); 
+			Statement statement = connection.createStatement();
+			System.out.println("Student ID :" + id);
+			String query = "delete from Student where id = " + id;
+			System.out.println(query);
+			statement.executeUpdate(query);
+			System.out.println("Record deleted successfully");
+		
+	}
+
+	
+
+	public Student updateStudent(Student studentToUpdate) throws ClassNotFoundException, SQLException {
+		// TODO Auto-generated method stub
+		System.out.println("Inside of Doa Implementation class update() method");
+		Connection connection = DatabaseConnection.getConnection(); 
+		Statement statement = connection.createStatement();
+		String query = "UPDATE Student SET studentName='" + studentToUpdate.getStudentName()+ "',"
+				+ "studnetContact = "+studentToUpdate.getStudentContact()+
+				" where studentId =" + studentToUpdate.getStudentId();
+		System.out.println(query);
+		int isUpdated = statement.executeUpdate(query);
+		System.out.println("isupdated : " + isUpdated);
+		return null;
+	}
+
+	public void showAllStudent() throws ClassNotFoundException, SQLException {
+		// TODO Auto-generated method stub
+		System.out.println("Inside of Doa Implementation class ShowAllStudent() method");
+		Connection connection = DatabaseConnection.getConnection(); 
+		Statement statement = connection.createStatement();
+		String query = "select *from student order by ASC";
+		System.out.println(query);
+		ResultSet resultSet = statement.executeQuery(query);
+		while (resultSet.next()) {
+			System.out.println("inside result set");
+			int studentId = resultSet.getInt("studentId");
+			String studentName = resultSet.getString("studentName");
+			long studentontact = resultSet.getLong("studentContact");
+			
+			Employee employee = new Employee(employeeId, employeefirstName, employeemiddleName, employeelastName,
+					employeecontact, employeeemail, employeeaddress);
+
+			// Add the employee object to Collection i.e. list
+			employeeslist.add(employee);
+
+		}
+		// return the list
+		return employeeslist;
+	}
+	 
+
+}

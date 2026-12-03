@@ -1,0 +1,40 @@
+package com.java.exception;
+
+import java.io.IOException;
+
+public class ThrowDemoApp1 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		try {
+			display();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			System.out.println("Exception : "+e.getMessage());
+		}
+	}
+
+	private static void display() throws IOException {
+		// TODO Auto-generated method stub
+		display10times();
+		display20times();
+		display30times();
+	}
+
+	private static void display30times() {
+		// TODO Auto-generated method stub
+		System.out.println("display30times");
+	}
+
+	private static void display20times() {
+		// TODO Auto-generated method stub
+		System.out.println("display20times");
+	}
+
+	private static void display10times() throws IOException {
+		// TODO Auto-generated method stub
+		System.out.println("display10times");
+		throw new IOException("its io exception");
+	}
+
+}

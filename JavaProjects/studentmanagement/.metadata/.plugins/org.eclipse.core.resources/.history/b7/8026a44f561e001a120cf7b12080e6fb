@@ -1,0 +1,12 @@
+/**
+ * 
+ */
+package com.java.sms.beans;
+
+/**
+ * @author umpatil
+ *
+ */
+public class Student {
+
+}

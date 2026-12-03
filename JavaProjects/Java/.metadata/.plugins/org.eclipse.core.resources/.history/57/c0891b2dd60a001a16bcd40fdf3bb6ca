@@ -1,0 +1,26 @@
+package com.java.map;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.java.arraylist.Student;
+
+public class StudentMapDemo {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		List<StudAlandi> list = new ArrayList<StudAlandi>();
+		list.add(e)
+		List<StudPune> list2 = new ArrayList<StudPune>();
+		Map<String, Integer> map = new HashMap<>();
+		map.put("Umesh", 1);
+		map.put("Ganesh", 2);
+		map.put("Suresh", 3);
+		map.put("Ram", 4);
+		Map<String , List<stud>> map = new HashMap<String, V>
+	}
+
+}

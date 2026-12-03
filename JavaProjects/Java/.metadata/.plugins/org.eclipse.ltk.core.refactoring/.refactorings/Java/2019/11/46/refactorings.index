@@ -1,0 +1,8 @@
+1573713470782	Rename package 'com.java'
+1573719991219	Rename package 'com.sampleapp.abstraction.abstractclass'
+1573720012892	Rename package 'com.sampleapp.abstraction.interfacedemo'
+1573720028935	Rename package 'com.sampleapp.dbconnection'
+1573720230121	Rename type 'MyChildCar'
+1573720268198	Rename type 'MyCar'
+1573721991848	Encapsulate field 'brand'
+1573723366976	Rename compilation unit 'InnerClass.java'

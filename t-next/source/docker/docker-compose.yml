@@ -1,0 +1,36 @@
+# Local test dependencies for BW suites - start only what a suite needs:
+#   docker compose -f docker/docker-compose.yml up -d postgres mailpit
+# Then point the suite .cfg / config/databases.yaml at localhost. Licensed products (EMS, Oracle, DB2,
+# IBM MQ) are not included - keep using the shared lab servers for those.
+services:
+  postgres:            # checkpoint / waitnotify / jdbc_postgreSQL suites
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: "${BWTEST_PW_POSTGRES:-bwtest}", POSTGRES_DB: Checkpointing }
+    ports: ["5433:5432"]
+  mysql:               # jdbc_mysql / checkpoint_mysql
+    image: mysql:8.4
+    environment: { MYSQL_ROOT_PASSWORD: "${BWTEST_PW_MYSQL_CHECKPOINT:-bwtest}", MYSQL_DATABASE: bwtest }
+    ports: ["3306:3306"]
+  mariadb:             # jdbc_mariadb / coreruntime_maria
+    image: mariadb:11
+    environment: { MARIADB_ROOT_PASSWORD: "${BWTEST_PW_MARIADB_CORERT:-bwtest}", MARIADB_DATABASE: runtime }
+    ports: ["3307:3306"]
+  sqlserver:           # jdbc_mssql / checkpoint_sqlserver
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment: { ACCEPT_EULA: "Y", MSSQL_SA_PASSWORD: "${BWTEST_PW_SQLSERVER_CHECKPOINT:-Bwtest#2026}" }
+    ports: ["1433:1433"]
+  mailpit:             # mail suites: SMTP 1025, web UI / API 8025
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"]
+  openldap:            # HTTP basic-auth (LDAP realm) tests
+    image: bitnami/openldap:2.6
+    environment: { LDAP_ADMIN_USERNAME: admin, LDAP_ADMIN_PASSWORD: password, LDAP_ROOT: "o=vendor" }
+    ports: ["10389:1389"]
+  keycloak:            # OAuth2 / OIDC tests
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev
+    environment: { KC_BOOTSTRAP_ADMIN_USERNAME: admin, KC_BOOTSTRAP_ADMIN_PASSWORD: admin }
+    ports: ["8180:8080"]
+  httpbin:             # generic HTTP echo target for http client tests
+    image: mccutchen/go-httpbin:latest
+    ports: ["8085:8080"]

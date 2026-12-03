@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="Employee/EmployeeManagementSystem/src"/>
+	<classpathentry kind="src" path="Java/Collection/src"/>
+	<classpathentry kind="src" path="Java/Hotel Managment/src"/>
+	<classpathentry kind="src" path="Java/Java/src"/>
+	<classpathentry kind="src" path="Java/JavaDay1/src"/>
+	<classpathentry kind="src" path="Java/JavaProblems/src"/>
+	<classpathentry kind="src" path="Java/JunitApp/src"/>
+	<classpathentry kind="src" path="Java/MyFirstWebApp/src"/>
+	<classpathentry kind="src" path="Java/SampleApp/src"/>
+	<classpathentry kind="src" path="Java/SpringFirst/src"/>
+	<classpathentry kind="src" path="Java/TestProblems/src"/>
+	<classpathentry kind="src" path="multithreading/Multithreading/src"/>
+	<classpathentry kind="src" path="Programs/Programs/src"/>
+	<classpathentry kind="src" path="studentmanagement/StudentManagementSystem/src"/>
+	<classpathentry kind="lib" path="Java/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/MyFirstWebApp/WEB-INF/lib/ojdbc6.jar"/>
+	<classpathentry kind="lib" path="Java/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/MyFirstWebApp/WEB-INF/lib/servlet-api.jar"/>
+	<classpathentry kind="lib" path="Java/MyFirstWebApp/WebContent/WEB-INF/lib/ojdbc6.jar"/>
+	<classpathentry kind="lib" path="Java/MyFirstWebApp/WebContent/WEB-INF/lib/servlet-api.jar"/>
+	<classpathentry kind="lib" path="Java/SampleApp/ojdbc6.jar"/>
+	<classpathentry kind="output" path="Employee/EmployeeManagementSystem/bin"/>
+</classpath>

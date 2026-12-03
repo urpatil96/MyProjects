@@ -1,0 +1,18 @@
+package com.java.exception;
+
+import java.io.FileReader;
+
+public class TryWithResourceDemoApp {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		//try without resource
+		try {
+			FileReader fileReader = new FileReader(new File(""));
+		}
+		finally{
+			System.out.println("in finally");
+		}
+	}
+
+}

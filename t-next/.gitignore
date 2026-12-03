@@ -1,0 +1,13 @@
+results/
+.env
+config/local.yaml
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+allure-results/
+allure-report/
+
+# offline package bundle made by setup/make-share-zip.bat --with-wheels
+setup/wheels/

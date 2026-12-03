@@ -1,0 +1,33 @@
+package com.java.exception;
+
+import java.io.Closeable;
+
+public class PersonDataReader implements Closeable{
+	
+	private String data;
+
+	public PersonDataReader(String data) {
+		super();
+		this.data = data;
+	}
+
+	public PersonDataReader() {
+		super();
+		data =  "101, Shyam, Pune";
+		// TODO Auto-generated constructor stub
+	};
+	
+	public String read() {
+		
+		return data;
+	}
+
+	@Override
+	public void close() throws Exception {
+		// TODO Auto-generated method stub
+		data = null;
+	}
+
+	
+
+}

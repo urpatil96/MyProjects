@@ -1,0 +1,125 @@
+# Third-party drivers installed into BW before a suite runs.
+# Replaces the `case ${TSI_COMPONENT}` blocks in t_create_appspace / t_stop_appnode of BW_ENGINE.sh.
+#
+#   jars:            globs relative to paths.driver_jars_root (old ${TSI_TEST_PRODUCT_ROOT}/lib)
+#   target:          folder relative to bw.home
+#   remove:          jars deleted from target first (avoid two driver versions on the classpath)
+#   install_target:  argument of `bwinstall` ("" = just copy)
+#   suites:          legacy suite names that need this driver - used by `bwtest import` to fill
+#                    `drivers:` in the generated suite file. A suite file can also list drivers directly.
+
+_oracle_lib: &oracle_lib config/drivers/shells/jdbc.oracle.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.oracle/lib
+
+oracle-10g:
+  jars: [jdbc-10g/ojdbc14.jar]
+  target: *oracle_lib
+  install_target: oracle-driver
+  suites: [jdbc_oracle10g_bwx, jdbc_oracle10g, jdbc_ora10g_objcoll, jdbc_ora10g_thin]
+
+oracle-11g:
+  jars: [jdbc-11g/ojdbc6.jar]
+  target: *oracle_lib
+  install_target: oracle-driver
+  suites: [jdbc_oracle11g_bwx, jdbc_oracle11g, jdbc_ora11g_objcoll, jdbc_ora11g_thin, bat]
+
+oracle-11gr2:
+  jars: [jdbc-11gr2/ojdbc6.jar]
+  target: *oracle_lib
+  install_target: oracle-driver
+  suites: [jdbc_oracle11gR2_bwx, jdbc_oracle11gR2, jdbc_ora11gR2_objcoll, EC_jdbc, jdbc_ora11gr2_thin,
+           checkpoint_oracle, waitnotify_oracle, HFBW_630_HF1, sample-palette, sample-palette_bwx]
+
+oracle-12c-r1:
+  jars: [jdbc-12c/ojdbc7.jar]
+  remove: [ojdbc6.jar]
+  target: *oracle_lib
+  install_target: oracle-driver
+  suites: [jdbc_oracle12cR1, jdbc_ora12cR1_objcoll, coreruntime_oracle, coreruntime_oracle-gEMS,
+           coreruntime_oracle-d, coreruntime_oracle-gFTL]
+
+oracle-12c-r2:
+  jars: [jdbc-12cr2/ojdbc8.jar]
+  remove: [ojdbc7.jar]
+  target: *oracle_lib
+  install_target: oracle-driver
+  suites: [jdbc_oracle12cR2, jdbc_ora12cR2_objcoll, HFBW_642_HF8, HFBW_642_HF9, HFBW_650_HF1, HFBW_650_HF6,
+           wsdlSchemaCache]
+
+oracle-19c:
+  jars: [jdbc-19c/ojdbc10.jar]
+  remove: [ojdbc7.jar, ojdbc8.jar]
+  target: *oracle_lib
+  install_target: oracle-driver
+  suites: [jdbc_oracle19c, jdbc_ora19c_objcoll]
+
+mysql8:
+  jars: [jdbc-MySQL-8/mysql-connector-java-8.0.18.jar]
+  target: config/drivers/shells/jdbc.mysql8.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.mysql/lib
+  install_target: mysql8-driver
+  suites: [jdbc_mysql5.5, jdbc_mysql5.7, jdbc_mysql5.5_bwx, jdbc_mysql, checkpoint_mysql, waitnotify_mysql,
+           HFBW_650_HF2, coreruntime_mysql-gEMS, coreruntime_mysql-gFTL, coreruntime_mysql-d]
+
+mysql5:
+  jars: [jdbc-MySQL/mysql-connector-java-5.1.29-bin.jar]
+  target: config/drivers/shells/jdbc.mysql.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.mysql/lib
+  install_target: mysql-driver
+  suites: [sample-palette, sample-palette_bwx]
+
+mysql5-1.45:
+  jars: [jdbc-MySQL-8/mysql-connector-java-5.1.45-bin.jar]
+  target: config/drivers/shells/jdbc.mysql.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.mysql/lib
+  install_target: mysql-driver
+  suites: [jdbc_mysql5.8]
+
+db2:
+  jars: ["DB210.1/*.*"]
+  target: config/drivers/shells/jdbc.db2.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.db2/lib
+  install_target: db2-driver
+  suites: [jdbc_db2_10.x, HFBW_621_HF1, jdbc_db2_11.x, jdbc_db2_z_OS_11, jdbc_db2_z_OS_12, coreruntime_db2,
+           coreruntime_db2-gEMS, coreruntime_db2-d, coreruntime_db2-gFTL]
+
+mariadb:
+  jars: ["jdbc-MariaDB/*.*"]
+  target: config/drivers/shells/jdbc.mariadb.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.mariadb/lib
+  install_target: mariadb-driver
+  suites: [coreruntime_maria-d, coreruntime_maria-gEMS, coreruntime_maria-gFT]
+
+mariadb-10.1:
+  jars: [jdbc-mariaDB10.1/mariadb-java-client-2.0.1.jar]
+  target: config/drivers/shells/jdbc.mariadb.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.mariadb/lib
+  install_target: mariadb-driver
+  suites: [jdbc_mariaDB10.1]
+
+mariadb-10.3:
+  jars: [jdbc-mariaDB10.3/mariadb-java-client-2.3.0.jar]
+  # Old script tried to delete this from the *oracle* folder (copy-paste bug) - fixed here.
+  remove: [mariadb-java-client-2.0.1.jar]
+  target: config/drivers/shells/jdbc.mariadb.runtime/runtime/plugins/*.bw.jdbc.datasourcefactory.mariadb/lib
+  install_target: mariadb-driver
+  suites: [jdbc_mariaDB10.3]
+
+jms-jboss:
+  jars: ["Jboss/*.*"]
+  target: config/drivers/shells/jms.jboss.runtime/runtime/plugins/*.bw.sharedresource.jms.runtime.jboss.client/lib
+  install_target: jboss-driver
+  suites: [jms_Jboss]
+
+jms-ibmmq-8:
+  jars: ["IBMMQ8/*.*"]
+  target: config/drivers/shells/jms.ibmmq.runtime/runtime/plugins/*.bw.sharedresource.jms.runtime.ibmmq.client/lib
+  install_target: ibmmq-driver
+  suites: [jms_IbmMq-8]
+
+jms-ibmmq-9:
+  jars: ["IBMMQ9/*.*"]
+  remove: ["*"]
+  target: config/drivers/shells/jms.ibmmq.runtime/runtime/plugins/*.bw.sharedresource.jms.runtime.ibmmq.client/lib
+  install_target: ibmmq-driver
+  suites: [jms_IbmMq-9]
+
+jms-wildfly-17:
+  jars: [WildFly-17.0.1/jboss-client.jar]
+  target: config/design/thirdparty/JMS
+  install_target: ""
+  uninstall: false
+  suites: [jms_WildFly-17]

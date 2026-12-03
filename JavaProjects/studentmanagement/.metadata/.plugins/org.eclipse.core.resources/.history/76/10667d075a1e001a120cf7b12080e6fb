@@ -1,0 +1,17 @@
+package com.java.sms.service;
+
+import java.sql.Connection;
+
+import com.java.sms.beans.Student;
+
+public class StudentService {
+
+	public static void add(Student student) {
+		// TODO Auto-generated method stub
+		System.out.println("Inside in the StudentService #Add Method");
+		System.out.println(student);
+		St
+	}
+	
+
+}

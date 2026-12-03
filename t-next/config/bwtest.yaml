@@ -1,0 +1,61 @@
+# bwtest defaults (checked into git).
+# Personal values  -> config/local.yaml (git-ignored)      e.g. bw.home of your machine
+# BW version/build -> config/profiles/<name>.yaml          select with --profile / BWTEST_PROFILE
+# Secrets          -> .env or CI secrets, referenced as ${env:NAME}
+# Any key can be overridden by an env var: BWTEST__BW__HOME, BWTEST__PATHS__ASSETS_ROOT, ...
+
+profile: "6.12.1"
+
+bw:
+  home: ""                      # TIB_BW_HOME - set in the profile or local.yaml
+  admin_mode: local             # local | enterprise (old win.cfg AdminMode)
+  domain_home: C:/domains       # old win.cfg DomainHome
+  domain_prefix: bwtest         # domain = bwtest-<worker>  (t-tests used bwdomain-N: kept separate)
+  cleanup_domain: true
+  agent_start_timeout: 120
+  # true = all bwadmin commands run in ONE long-running bwadmin shell (milliseconds per command) instead of
+  # a new JVM per command (3-8 s each, how t-tests worked). Falls back to one JVM per command by itself.
+  admin_shell: true
+  # old .sh scripts get the install folder under these names (add the one your scripts read)
+  install_home_vars: [INSTALL_HOME]
+  rv_root: ""                   # Rendezvous installs; empty = <install>/tibrv
+  # appended to every AppNode config.ini (old t_create_config_file)
+  appnode_properties:
+    bw.plugin.http.handleAllMimePartsAsAttachment: "false"
+
+paths:
+  assets_root: C:/D/Automation/tests/bw          # existing EARs + gold files (old TSI_TEST_PRODUCT_ROOT)
+  driver_jars_root: ${paths.assets_root}/lib       # JDBC / JMS jars (old ${TSI_TEST_PRODUCT_ROOT}/lib)
+  results_dir: results
+  bash: ""                                         # empty = auto-detect Git Bash (legacy bridge only)
+
+ports:
+  http_base: 50000
+  osgi_base: 60000
+  stride: 250                   # port block per parallel worker
+
+timeouts:
+  command: 600
+  appnode_start: 300            # AppNode boot can take 90s+ on Windows with antivirus
+  app_start: 180
+  output_file: 60               # default action: wait up to 60s for the output file
+  stable_for: 2.0
+
+# Global variables for every test (lowest precedence). Suite .cfg / suite vars / test vars override.
+vars: {}
+
+# Web UI:  bwtest ui   ->  http://127.0.0.1:8765
+ui:
+  host: 127.0.0.1               # keep local: the UI has no login
+  port: 8765
+  builds_root: C:/D             # BW installs as C:/D/<version>/<build>/bw/<x.y> - listed in "New run"
+  open_browser: true
+
+# Old t-tests .sql report (for uploading results to the QA results DB), made on demand:
+# Run page > "t-tests .sql"  or  `bwtest ttests-report <run>`  ->  results/<run>/ttests-report/t_func_engine_report_<time>.sql
+ttests_report:
+  product: bw
+  platform: i86-winnt50
+  db_user: superuser
+  t_tests_version: "4.0"
+  hostname: ""                  # empty = this computer's name

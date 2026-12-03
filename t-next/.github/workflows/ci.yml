@@ -1,0 +1,19 @@
+# Framework CI: lint + self-tests (fake bwadmin, no BusinessWorks needed). Runs on every push / PR.
+name: bwtest-ci
+on: [push, pull_request]
+jobs:
+  selftest:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e "source[dev]"
+      - run: ruff check source --no-cache
+      - run: python -m pytest source/tests -q --junitxml=selftest.xml
+      - name: Validate every suite file
+        run: python -c "from bwtest.models import discover_suites; print(len(discover_suites('suites')), 'suites OK')"

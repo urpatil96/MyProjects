@@ -1,0 +1,25 @@
+package com.java.exception;
+
+public class PersonDataReader implements AutoCloseable{
+	
+	private String data;
+
+	public PersonDataReader(String data) {
+		super();
+		this.data = data;
+	}
+
+	public PersonDataReader() {
+		super();
+		data =  "101, Shyam, Pune";
+		// TODO Auto-generated constructor stub
+	};
+	
+	public String read() {
+		
+		return data;
+	}
+
+	
+
+}

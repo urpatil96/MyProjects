@@ -1,0 +1,49 @@
+// BW regression pipeline - Windows agent with BusinessWorks installed.
+// Replaces the manual t-tests.bat runs. Credentials come from Jenkins credentials, never from git.
+pipeline {
+    agent { label 'bw6-windows' }
+    options { timestamps(); timeout(time: 12, unit: 'HOURS'); buildDiscarder(logRotator(numToKeepStr: '30')) }
+    parameters {
+        choice(name: 'PROFILE', choices: ['6.12.1', '6.13.0', '6.12.0', '6.11.0', '6.10.0'], description: 'BW version profile')
+        string(name: 'BW_HOME', defaultValue: '', description: 'Optional: exact build, e.g. C:/D/6.12.1/V12/bw/6.12')
+        string(name: 'SUITES', defaultValue: '', description: 'Suite names or paths, space separated (empty = all)')
+        string(name: 'MARKERS', defaultValue: 'not known_to_fail', description: 'pytest -m expression')
+        string(name: 'KEYWORD', defaultValue: '', description: 'pytest -k expression')
+        string(name: 'WORKERS', defaultValue: '2', description: 'parallel workers (each gets its own domain)')
+    }
+    environment {
+        BWTEST_PW_ORACLE_CHECKPOINT = credentials('bwtest-oracle-checkpoint')
+        BWTEST_PW_POSTGRES          = credentials('bwtest-postgres')
+    }
+    stages {
+        stage('Setup') {
+            steps {
+                bat 'python -m venv .venv && .venv\Scripts\pip install --timeout 60 -e "source[report,parallel]"'
+                bat '.venv\Scripts\bwtest doctor --profile %PROFILE%'
+            }
+        }
+        stage('Framework self-tests') {
+            steps { bat '.venv\Scripts\python -m pytest source/tests -q --junitxml=results\selftest.xml' }
+        }
+        stage('BW regression') {
+            steps {
+                script {
+                    def args = "${params.SUITES} --profile ${params.PROFILE} -n ${params.WORKERS}"
+                    if (params.BW_HOME?.trim())  { args += " --bw-home ${params.BW_HOME}" }
+                    if (params.MARKERS?.trim())  { args += " -m \"${params.MARKERS}\"" }
+                    if (params.KEYWORD?.trim())  { args += " -k \"${params.KEYWORD}\"" }
+                    // test failures must not stop report publishing
+                    bat(script: ".venv\Scripts\bwtest run ${args}", returnStatus: true)
+                }
+            }
+        }
+    }
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'results/**/junit.xml, results/selftest.xml'
+            publishHTML(target: [reportDir: 'results', reportFiles: '**/report.html', reportName: 'BW regression',
+                                 keepAll: true, allowMissing: true, alwaysLinkToLastBuild: true])
+            archiveArtifacts artifacts: 'results/**', allowEmptyArchive: true, fingerprint: false
+        }
+    }
+}

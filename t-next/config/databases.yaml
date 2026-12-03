@@ -1,0 +1,122 @@
+# Databases reset (drop + create BW engine tables) before a suite runs.
+# Replaces the cleanDB.jar blocks in t_create_appspace of BW_ENGINE.sh.
+# Hosts and passwords are NOT stored here: set BWTEST_HOST_<ENTRY> / BWTEST_PW_... in .env
+# set them in .env (see config/.env.example) or as CI secrets.
+#
+#   scripts_dir: relative to bw.home     runner_jar: relative to paths.driver_jars_root
+#   scripts:     run in order; failures of drop*.sql are ignored (tables may not exist yet)
+
+_mysql_scripts: &mysql config/dbscripts/engine/mysql
+_oracle_scripts: &oracle config/dbscripts/engine/oracle
+_sqlserver_scripts: &sqlserver config/dbscripts/engine/sqlserver
+_postgres_scripts: &postgres config/dbscripts/engine/postgresql
+_mariadb_scripts: &mariadb config/dbscripts/engine/mariadb
+_db2_scripts: &db2 config/dbscripts/engine/db2
+
+# ---- checkpoint / wait-notify suites ------------------------------------------------------
+checkpoint_mysql:
+  driver_class: com.mysql.jdbc.Driver
+  url: jdbc:mysql://${env:BWTEST_HOST_CHECKPOINT_MYSQL}:3306/670_v6?serverTimezone=UTC
+  user: jdbc_test1
+  password: ${env:BWTEST_PW_MYSQL_CHECKPOINT}
+  scripts_dir: *mysql
+  suites: [checkpoint_mysql, waitnotify_mysql]
+
+checkpoint_oracle:
+  driver_class: oracle.jdbc.OracleDriver
+  url: jdbc:oracle:thin:@${env:BWTEST_HOST_CHECKPOINT_ORACLE}:1521/orclpdb
+  user: Checkpointing
+  password: ${env:BWTEST_PW_ORACLE_CHECKPOINT}
+  scripts_dir: *oracle
+  suites: [checkpoint_oracle]
+
+waitnotify_oracle:
+  driver_class: oracle.jdbc.OracleDriver
+  url: jdbc:oracle:thin:@${env:BWTEST_HOST_WAITNOTIFY_ORACLE}:1521/orclpdb
+  user: Waitnotify
+  password: ${env:BWTEST_PW_ORACLE_WAITNOTIFY}
+  scripts_dir: *oracle
+  suites: [waitnotify_oracle]
+
+checkpoint_sqlserver:
+  driver_class: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  url: jdbc:sqlserver://${env:BWTEST_HOST_CHECKPOINT_SQLSERVER}:1433;DatabaseName=Checkpointing;
+  user: bw6_jdbc
+  password: ${env:BWTEST_PW_SQLSERVER_CHECKPOINT}
+  scripts_dir: *sqlserver
+  suites: [checkpoint_sqlserver]
+
+waitnotify_sqlserver:
+  driver_class: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  url: jdbc:sqlserver://${env:BWTEST_HOST_WAITNOTIFY_SQLSERVER}:1433;DatabaseName=Waitnotify
+  user: bw6_jdbc
+  password: ${env:BWTEST_PW_SQLSERVER_CHECKPOINT}
+  scripts_dir: *sqlserver
+  suites: [waitnotify_sqlserver]
+
+checkpoint_postgres:
+  driver_class: org.postgresql.Driver
+  url: jdbc:postgresql://${env:BWTEST_HOST_CHECKPOINT_POSTGRES}:5433/Checkpointing
+  user: postgres
+  password: ${env:BWTEST_PW_POSTGRES}
+  scripts_dir: *postgres
+  suites: [checkpoint_postgres]
+
+waitnotify_postgres:
+  driver_class: org.postgresql.Driver
+  url: jdbc:postgresql://${env:BWTEST_HOST_WAITNOTIFY_POSTGRES}:5433/Waitnotify
+  user: postgres
+  password: ${env:BWTEST_PW_POSTGRES}
+  scripts_dir: *postgres
+  suites: [waitnotify_postgres]
+
+# ---- core runtime suites -------------------------------------------------------------------
+coreruntime_mysql:
+  driver_class: com.mysql.jdbc.Driver
+  url: jdbc:mysql://${env:BWTEST_HOST_CORERUNTIME_MYSQL}:3306/CoreRTAutomation
+  user: bw6_jdbc
+  password: ${env:BWTEST_PW_MYSQL_CORERT}
+  scripts_dir: *mysql
+  suites: [coreruntime_mysql, coreruntime_mysql-gEMS, coreruntime_mysql-d, coreruntime_mysql-gFTL]
+
+coreruntime_mariadb:
+  driver_class: org.mariadb.jdbc.Driver
+  url: jdbc:mariadb://${env:BWTEST_HOST_CORERUNTIME_MARIADB}:3306/runtime
+  user: bw6_jdbc
+  password: ${env:BWTEST_PW_MARIADB_CORERT}
+  scripts_dir: *mariadb
+  suites: [coreruntime_maria-d, coreruntime_maria-gEMS, coreruntime_maria-gFT]
+
+coreruntime_oracle:
+  driver_class: oracle.jdbc.OracleDriver
+  url: jdbc:oracle:thin:@${env:BWTEST_HOST_CORERUNTIME_ORACLE}:1521/orclpdb1
+  user: corertautomation
+  password: ${env:BWTEST_PW_ORACLE_CORERT}
+  scripts_dir: *oracle
+  suites: [coreruntime_oracle, coreruntime_oracle-gEMS, coreruntime_oracle-d, coreruntime_oracle-gFTL]
+
+coreruntime_sqlserver:
+  driver_class: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  url: jdbc:sqlserver://${env:BWTEST_HOST_CORERUNTIME_SQLSERVER}:1433;DatabaseName=CoreRTAutomation
+  user: CoreRTAutomation
+  password: ${env:BWTEST_PW_SQLSERVER_CORERT}
+  scripts_dir: *sqlserver
+  suites: [coreruntime_sqlserver, coreruntime_sqlserver-gEMS, coreruntime_sqlserver-d,
+           coreruntime_sqlserver-gFTL]
+
+coreruntime_postgres:
+  driver_class: org.postgresql.Driver
+  url: jdbc:postgresql://${env:BWTEST_HOST_CORERUNTIME_POSTGRES}:5430/CoreRTAutomation
+  user: postgres
+  password: ${env:BWTEST_PW_POSTGRES}
+  scripts_dir: *postgres
+  suites: [coreruntime_postgres, coreruntime_postgres-d, coreruntime_postgres-gFTL, coreruntime_postgres-gEMS,
+           coreruntime_ActMode_pg-gEMS, coreruntime_jiras_pg-d, coreruntime_jiras_pg-gEMS]
+
+coreruntime_db2:
+  driver_class: com.ibm.db2.jcc.DB2Driver
+  url: jdbc:db2://${env:BWTEST_HOST_CORERUNTIME_DB2}:50000/SAMPLE
+  user: runtime
+  password: ${env:BWTEST_PW_DB2_CORERT}
+  scripts_dir: *db2
+  suites: [coreruntime_db2-gEMS, coreruntime_db2-d, coreruntime_db2-gFTL]

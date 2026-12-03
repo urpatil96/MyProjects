@@ -1,0 +1,21 @@
+package com.java.arraylist;
+
+public class BoxingUnboxing {
+
+	final void dis() {
+		System.out.println("This is disp methods");
+	}
+	
+	
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		final int i = 10;
+		System.out.println("I is int  "+i);
+		Integer iRef = new Integer(i);    			//Boxing the integer value of i
+		System.out.println("This is iRef Values  "+iRef);
+		int j = iRef.intValue();					//Unboxing the I values t J.
+		System.out.println("This is int j values  "+j);
+	}
+
+}

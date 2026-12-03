@@ -1,0 +1,21 @@
+package com.java.exception;
+
+public class CustomExceptionApp {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String string = "Kedar";
+		
+		
+			try {
+				if(!string.equals("Ram"))
+				throw new UmeshException(101, "Not desired string");
+			} catch (UmeshException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+				System.out.println("Error Code : "+e.getErrorCode());
+				System.out.println("Error Message : "+e.getErrorMessage());
+			}
+	}
+
+}

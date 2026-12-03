@@ -1,0 +1,29 @@
+{
+  // bwtest code workspace: open C:\D\bw6-autotest\source in VS Code (shared with the team).
+  // The Python environment, suites and config live one folder up (C:\D\bw6-autotest).
+  "python.defaultInterpreterPath": "${workspaceFolder}\\..\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+
+  // Testing panel: the framework self-tests (no BW needed). BW suites are run with `bwtest run`.
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests", "-q"],
+
+  // Code style = CI: ruff, line length 120 (settings in pyproject.toml)
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.rulers": [120]
+  },
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/*.egg-info": true
+  },
+  "files.associations": {
+    "*.suite.yaml": "yaml",
+    "*.substvar": "xml",
+    "Jenkinsfile": "groovy"
+  }
+}

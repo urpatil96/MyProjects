@@ -1,0 +1,43 @@
+package com.java.exception;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class TryWithResourceDemoApp {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		//try without resource
+		/*
+		FileReader fileReader = null;
+		try {
+			fileReader = new FileReader(new File(""));
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		finally{
+			System.out.println("in finally");
+			try {
+				fileReader.close();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		*/
+		
+		//try with resources
+		FileReader fileReader = null;
+		try (fileReader = new FileReader(new File(""))){
+			System.out.println(fileReader.hashCode());
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+
+}

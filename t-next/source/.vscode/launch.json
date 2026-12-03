@@ -1,0 +1,59 @@
+{
+  // Run / debug bwtest: Run and Debug panel (Ctrl+Shift+D) -> pick a configuration -> F5.
+  // Breakpoints in bwtest/*.py work in all of them. They run in the project folder (one level up),
+  // where config/ and suites/ are.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "bwtest: desktop app",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "bwtest.cli",
+      "args": ["desktop"],
+      "cwd": "${workspaceFolder}/..",
+      "justMyCode": true
+    },
+    {
+      "name": "bwtest: dry run of a suite (no BW)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "bwtest.cli",
+      "args": ["run", "${input:suite}", "--dry-run"],
+      "cwd": "${workspaceFolder}/..",
+      "justMyCode": true
+    },
+    {
+      "name": "bwtest: run a suite on BW",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "bwtest.cli",
+      "args": ["run", "${input:suite}"],
+      "cwd": "${workspaceFolder}/..",
+      "justMyCode": true
+    },
+    {
+      "name": "bwtest: doctor",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "bwtest.cli",
+      "args": ["doctor"],
+      "cwd": "${workspaceFolder}/.."
+    },
+    {
+      "name": "self-tests (current file)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-q"],
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "suite",
+      "type": "promptString",
+      "description": "Suite name (e.g. bw-bat, mail, jdbc_oracle21c)",
+      "default": "bw-bat"
+    }
+  ]
+}

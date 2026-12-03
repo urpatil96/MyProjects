@@ -1,0 +1,5 @@
+package com.java.sms.exception;
+
+public class CustomeException {
+
+}

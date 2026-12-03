@@ -1,0 +1,6 @@
+1574082048108	Rename package 'com.java.collection.vector'
+1574082109423	Rename type 'Test1'
+1574084053879	Rename package 'com.java.itrator'
+1574161319516	Extract local variable 'salaries'
+1574313430965	Infer generic type arguments
+1574326706324	Convert local variable 'scanner' to field

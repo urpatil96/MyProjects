@@ -1,0 +1,14 @@
+package com.java.exception;
+
+public class TrywithMulticatchDemoApp {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		try {
+			
+		}catch() {
+			
+		}
+	}
+
+}

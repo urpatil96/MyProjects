@@ -1,0 +1,6 @@
+# Copy to config/local.yaml (git-ignored) for machine-specific settings.
+bw:
+  home: C:/D/6.12.1/V12/bw/6.12
+  domain_home: C:/domains
+paths:
+  assets_root: C:/D/Automation/tests/bw

@@ -1,0 +1,15 @@
+package Basic;
+
+import java.util.*;
+class Factorial{
+	public static void main(String args[]){
+		int no,fact=1;
+		System.out.println("Enter the No");
+		no = new Scanner(System.in).nextInt();
+		for(int i = no ; i >= 1; i--){
+			fact=fact*i;
+		}
+		System.out.println("Factorial of the " +no+ " is " + fact);
+
+	}
+}

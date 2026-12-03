@@ -1,0 +1,31 @@
+package com.java.sms.dbconnection;
+
+import java.io.ObjectInputStream.GetField;
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+/**
+ * @author umpatil
+ * This is the connection class of student management system.
+ */
+public class DatabaseConnection {
+	
+	private DatabaseConnection() {
+		
+	}
+	public static Connection connection;
+	public static Connection.getConnection(){
+		try {
+			//Load the database driver with forClass method.
+			Class.forName("oracle.jdbc.driver.OracleDriver");
+			
+			//Create the Connection
+			connection =  DriverManager.getConnection("jdbc:oracle:thin:@10.97.106.62:1521:orcl", "Test1", "test1");
+		}cacth(Exception e)
+		
+	}
+	return conection;
+
+
+}
+	

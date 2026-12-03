@@ -1,0 +1,42 @@
+{
+  // Terminal > Run Task...  (the same checks CI runs - see docs/CONTRIBUTING.md)
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "check: lint (ruff)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\..\\.venv\\Scripts\\python.exe -m ruff check .",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "check: self-tests",
+      "type": "shell",
+      "command": "${workspaceFolder}\\..\\.venv\\Scripts\\python.exe -m pytest tests -q",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "check: UI JavaScript compiles",
+      "type": "shell",
+      "command": "${workspaceFolder}\\..\\.venv\\Scripts\\python.exe tests\\js_syntax_check.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "tools: refresh docs/CODE_MAP.md",
+      "type": "shell",
+      "command": "${workspaceFolder}\\..\\.venv\\Scripts\\python.exe tools\\make_code_map.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "app: start bwtest",
+      "type": "shell",
+      "command": "${workspaceFolder}\\..\\start-bwtest.bat",
+      "options": { "cwd": "${workspaceFolder}\\.." },
+      "problemMatcher": []
+    }
+  ]
+}

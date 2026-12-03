@@ -1,0 +1,13 @@
+package com.java.exception;
+
+public class CustomExceptionApp {
+
+	public static void main(String[] args) throws UmeshException {
+		// TODO Auto-generated method stub
+		String string = "Kedar";
+		
+		if(!string.equals("Ram"))
+			throw new UmeshException(101, "Not desired string");
+	}
+
+}

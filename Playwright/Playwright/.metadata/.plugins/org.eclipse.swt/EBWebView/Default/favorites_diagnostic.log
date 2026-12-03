@@ -1,0 +1,19 @@
+2026-11-12 09:55:53.771: [INFO] CurrentProfilePath: C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-12 09:55:53.772: [INFO] Profiles total count: 1
+2026-11-12 09:55:53.772: [INFO] Profile: name=Profile 1 path=C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-11-12 09:55:53.772: [INFO] LastUsedProfileDir: C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-12 09:55:53.772: [INFO] OnDoneLoading sync enabled: 0
+2026-11-12 09:55:53.772: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-12 09:55:53.772: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-12 09:55:53.772: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-12 09:55:59.154: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-12 09:56:10.164: [INFO] CurrentProfilePath: C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-12 09:56:10.164: [INFO] Profiles total count: 1
+2026-11-12 09:56:10.164: [INFO] Profile: name=Profile 1 path=C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-12T09:55:55.116Z
+2026-11-12 09:56:10.164: [INFO] LastUsedProfileDir: C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-12 09:56:10.164: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\Umesh.RangraoPatil\eclipse-workspace\Playwright\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-12T09:55:55.116Z
+2026-11-12 09:56:10.164: [INFO] OnDoneLoading sync enabled: 0
+2026-11-12 09:56:10.164: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-12 09:56:10.164: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-12 09:56:10.164: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-27 10:22:48.686: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

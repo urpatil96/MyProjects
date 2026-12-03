@@ -1,0 +1,108 @@
+package com.java.sms.impl;
+
+import java.sql.SQLException;
+import java.util.Scanner;
+
+import com.java.sms.beans.Student;
+import com.java.sms.exception.CustomeException;
+import com.java.sms.service.StudentService;
+
+public class StudentMain {
+
+	public static void main(String[] args) throws CustomeException {
+		// TODO Auto-generated method stub
+		Scanner scanner = new Scanner(System.in);
+
+		try{
+		while(true) {
+			System.out.println("-------------------------");
+			System.out.println("Student Management System");
+			System.out.println("-------------------------");
+			System.out.println("..Student Operation Menu..");
+			System.out.println("1 : Add Student Info");
+			System.out.println("2 : Search Student Info");
+			System.out.println("3 : Delete Student Info");
+			System.out.println("4 : Show Student Info");
+			System.out.println("5 : Update Student Info");
+			System.out.println("6 : Exit Form Menu");
+			System.out.println(" Enter the Menu Number ");
+			int choice = scanner.nextInt();
+			switch(choice) {
+			case 1:
+				System.out.println("Enter the Student Info ");
+				System.out.println("Enter the Student Id :");
+				int studentId = scanner.nextInt();
+				System.out.println("Enter the Student Name :");
+				String studentName = scanner.nextLine();
+				System.out.println("Enter the Student Contact :");
+				long studentContact = scanner.nextLong();
+				Student student = new Student(studentId, studentName, studentContact);
+				StudentService.add(student);
+				break;
+			case 2:
+				System.out.println("Enter The Student ID to Whichyou want ot Search");
+				int student1Id= scanner.nextInt();
+				Student studentsearch = StudentService.seachStudent(student1Id);
+				
+				break;
+			case 3:
+				System.out.println("Update Student");
+
+				System.out.println("Enter the Student ID to Update the Details :");
+				int studentIdToUpdate = scanner.nextInt();
+				// Search Employee
+				Student studnetToUpdate = StudentService.searchStudent(studentIdToUpdate);
+
+				// If Employee Found, show employee details. If employee not found, log message.
+				if (studentToUpdate == null) {
+					System.out.println("Employee Not Found");
+				} else {
+					// Print The details of Employee
+					System.out.println(studentToUpdate);
+
+					// Ask customer updated information
+					System.out.println("Enter the Employee FirstName :");
+					String firstNameToUpdate = scanner.next();
+					employeeToUpdate.setFirstName(firstNameToUpdate);
+
+					System.out.println("Enter the Employee  MiddleName :");
+					String middleNameToUpdate = scanner.next();
+					employeeToUpdate.setMiddleName(middleNameToUpdate);
+
+					System.out.println("Enter the Employee LastName :");
+					String lastNameToUpdate = scanner.next();
+					employeeToUpdate.setLastName(lastNameToUpdate);
+
+					System.out.println("Enter the Employee Contact No :");
+					long contactToUpdate = scanner.nextLong();
+					employeeToUpdate.setContact(contactToUpdate);
+
+					System.out.println("Enter the Employee Email Id :");
+					String emailToUpdate = scanner.next();
+					employeeToUpdate.setEmail(emailToUpdate);
+
+					System.out.println("Enter the Employee Address :");
+					String addressToUpdate = scanner.next();
+					employeeToUpdate.setAddress(addressToUpdate);
+					employeeService.updateEmployee(employeeToUpdate);
+				break;
+			case 4:
+				break;
+			case 5:
+				break;
+			case 6:
+				System.out.println("Exit form Student Management System ");
+				System.exit(0);
+				scanner.close();
+				break;
+			default:
+				System.out.println("Enter the correct Choice ");
+				break;
+			}
+		}
+	}catch(Exception e) {
+		throw new CustomeException("Input Mismatch Exception");
+		}
+	}
+
+}

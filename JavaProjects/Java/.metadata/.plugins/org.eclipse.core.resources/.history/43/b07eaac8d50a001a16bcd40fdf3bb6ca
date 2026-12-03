@@ -1,0 +1,18 @@
+package com.java.map;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.java.arraylist.Student;
+
+public class StudentMapDemo {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		List<String>
+		Map<String , List<stud>> map = new HashMap<String, V>
+	}
+
+}

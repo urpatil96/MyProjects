@@ -1,0 +1,5 @@
+package com.java.exception;
+
+public class UmeshException extends Exception{
+
+}

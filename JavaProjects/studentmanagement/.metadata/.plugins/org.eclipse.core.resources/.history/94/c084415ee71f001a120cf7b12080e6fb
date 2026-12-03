@@ -1,0 +1,40 @@
+package com.java.sms.service;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+
+import com.java.sms.beans.Student;
+import com.java.sms.controler.StudentDoaImpl;
+import com.java.sms.exception.CustomeException;
+
+public class StudentService {
+
+	public void add(Student student) throws SQLException, ClassNotFoundException {
+		// TODO Auto-generated method stub
+		System.out.println("Inside in the StudentService #Add Method");
+		System.out.println(student);
+		StudentDoaImpl doaImpl = new StudentDoaImpl();
+		doaImpl.insert(student);
+	}
+
+	
+	  public static Student seachStudent(int student1Id) throws SQLException, ClassNotFoundException {
+		  
+	  System.out.println("Inside in the StudentService #Add Method");
+	  System.out.println(student1Id);
+	  StudentDoaImpl doaImpl = new StudentDoaImpl(); 
+	  return doaImpl.seachStudentData(student1Id);
+	  
+	  }
+	  
+	  public static Student updateStudent(int studentToUpdate) throws SQLException
+	  { // TODO Auto-generated method stub
+	  System.out.println("Inside in the StudentService #Add Method");
+	  System.out.println(studentToUpdate); StudentDoaImpl doaImpl = new
+	  StudentDoaImpl(); return doaImpl.updateStudent(studentToUpdate);
+	  
+	  }
+	 
+	
+
+}

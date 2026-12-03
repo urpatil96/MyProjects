@@ -1,0 +1,7 @@
+127.0.0.1 - - [10/Jan/2020:10:23:25 +0530] "GET / HTTP/1.1" 404 709
+0:0:0:0:0:0:0:1 - - [10/Jan/2020:10:23:45 +0530] "GET /MyFirstWebApp/index.html HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [10/Jan/2020:10:23:53 +0530] "GET /MyFirstWebApp/index.html HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [10/Jan/2020:10:23:53 +0530] "GET /favicon.ico HTTP/1.1" 404 720
+0:0:0:0:0:0:0:1 - - [10/Jan/2020:10:24:00 +0530] "GET /MyFirstWebApp/addEmployee.html HTTP/1.1" 200 1129
+0:0:0:0:0:0:0:1 - - [10/Jan/2020:10:24:26 +0530] "GET /MyFirstWebApp/employee?employeeID=4444&employeeFirstName=ff&employeeMiddleName=hh&employeeLastName=hh&employeeContact=99333333&employeeEmail=hhh&employeeAddress=vvv HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [10/Jan/2020:10:24:26 +0530] "GET /MyFirstWebApp/error.html HTTP/1.1" 304 -

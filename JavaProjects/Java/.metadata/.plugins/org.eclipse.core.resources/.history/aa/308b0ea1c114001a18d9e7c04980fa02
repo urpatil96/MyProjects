@@ -1,0 +1,38 @@
+package com.java.exception;
+
+public class ThrowDemoApp2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		try {
+			display();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			System.out.println("Exception : "+e.getMessage());
+		}
+	}
+
+	private static void display() {
+		// TODO Auto-generated method stub
+		display10times();
+		display20times();
+		display30times();
+	}
+
+	private static void display30times() {
+		// TODO Auto-generated method stub
+		System.out.println("display30times");
+	}
+
+	private static void display20times() {
+		// TODO Auto-generated method stub
+		System.out.println("display20times");
+	}
+
+	private static void display10times() {
+		// TODO Auto-generated method stub
+		System.out.println("display10times");
+		throw new ArithmeticException();
+	}
+
+}

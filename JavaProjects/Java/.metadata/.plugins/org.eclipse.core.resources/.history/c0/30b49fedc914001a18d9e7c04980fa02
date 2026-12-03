@@ -1,0 +1,21 @@
+package com.java.exception;
+
+public class PersonDataReader {
+	
+	private String data
+
+	public PersonDataReader(String data) {
+		super();
+		this.data = data;
+	}
+
+	public PersonDataReader() {
+		super();
+		// TODO Auto-generated constructor stub
+	};
+	
+	public String read() {
+		return "101, Shyam, Pune";
+	}
+
+}

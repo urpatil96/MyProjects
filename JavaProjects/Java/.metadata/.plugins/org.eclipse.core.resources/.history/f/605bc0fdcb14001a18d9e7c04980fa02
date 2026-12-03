@@ -1,0 +1,27 @@
+package com.java.exception;
+
+public class UmeshException extends RuntimeException{
+	private int errorCode;
+	private String errorMessage;
+	
+	
+	public UmeshException() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+
+	public UmeshException(String message) {
+		super(message);
+		// TODO Auto-generated constructor stub
+	}
+
+
+	public UmeshException(int errorCode, String errorMessage) {
+		super();
+		this.errorCode = errorCode;
+		this.errorMessage = errorMessage;
+	}
+	
+	
+}
